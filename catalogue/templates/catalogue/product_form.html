@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Form</title>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Add / Edit Product</h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="save-btn">Save</button>
+        </form>
+    </div>
+</body>
+<style>
+    body {
+        background-color: rgb(174, 235, 232);
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+    .form-container {
+        max-width: 500px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        padding: 30px;
+    }
+    h2 {
+        color: #B12704;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+    button.save-btn {
+        background: #B12704;
+        color: #fff;
+        border: none;
+        padding: 12px 0;
+        border-radius: 5px;
+        font-size: 1.1em;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-top: 10px;
+    }
+    button.save-btn:hover {
+        background: #a01e04;
+    }
+</style>
+</body>
+</html>

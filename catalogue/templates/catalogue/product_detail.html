@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+   <div class="max-w-md mx-auto mt-10 bg-white rounded-lg shadow-lg overflow-hidden">
+       <div class="w-full h-56 bg-gray-200 flex items-center justify-center">
+           {% if product.image %}
+               <img src="{{ product.image.url }}" alt="{{ product.name }}" class="object-cover w-full h-full" />
+           {% else %}
+               <span class="text-gray-400">No Image</span>
+           {% endif %}
+       </div>
+       <div class="p-8 flex flex-col items-center">
+           <h2 class="text-xl font-bold text-red-700 mb-2">{{ product.name }}</h2>
+           <p class="text-gray-600 mb-2 text-center">{{ product.description }}</p>
+           <div class="text-lg font-bold text-gray-800 mb-2">Price: ${{ product.price }}</div>
+           <div class="text-sm text-gray-500 mb-4">Stock: {{ product.stock }}</div>
+           <form method="post" action="{% url 'add_to_cart' product.id %}" class="w-full flex justify-center">
+               {% csrf_token %}
+               <button type="submit" class="bg-red-700 hover:bg-red-800 text-white px-6 py-2 rounded font-semibold transition">Add to Cart</button>
+           </form>
+       </div>
+   </div>
+</body>
+<style>
+</style>
+</body>
+</html>
